@@ -1,0 +1,7 @@
+{
+  "ignorePatterns": ["vite.config.ts", "**/vite.config.ts"],
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  }
+}
