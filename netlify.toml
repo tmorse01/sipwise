@@ -7,7 +7,10 @@
 
 [build]
 base = "apps/website"
-command = "pnpm exec vp install && pnpm exec vp run website#build"
+# Use `pnpm run build` (not `vp run website#build`) so `tsc` runs in a normal shell.
+# `vp run` goes through vite-plus's native task IPC, which fails on Netlify with:
+# "failed to create IPC channel: Creating the shared memory failed, os error 2".
+command = "pnpm exec vp install && pnpm run build"
 publish = "dist"
 
 [functions]
