@@ -20,3 +20,10 @@ node_bundler = "esbuild"
 command = "pnpm exec vp run website#dev"
 targetPort = 5173
 framework = "#custom"
+
+# SPA: rewrite unknown paths to index.html so client-side routing works. Netlify still
+# serves real files (assets, etc.) and `/.netlify/*` before this rule applies.
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
