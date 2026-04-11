@@ -25,7 +25,7 @@ function Carousel({ title, recipes }: { title: string; recipes: typeof RECIPES }
   if (recipes.length === 0) return null;
   return (
     <section className="space-y-2">
-      <h2 className="text-foreground px-1 text-sm font-semibold tracking-wide">{title}</h2>
+      <h2 className="text-foreground px-1 text-base font-semibold tracking-wide">{title}</h2>
       <ScrollArea className="w-full py-2 pb-5">
         <div className="flex w-max gap-3 pr-4 pl-1">
           {recipes.slice(0, 8).map((r) => (
@@ -48,16 +48,16 @@ export function HomeRoute() {
   return (
     <div className="space-y-8 pb-6">
       <header className="space-y-1 lg:max-w-3xl">
-        <p className="text-primary text-xs font-semibold tracking-widest uppercase lg:hidden">
+        <p className="text-primary text-sm font-semibold tracking-widest uppercase lg:hidden">
           Sipwise
         </p>
         <h1 className="text-foreground font-serif text-3xl font-semibold md:text-4xl lg:text-[2.75rem] lg:leading-tight">
           Great drinks, zero fuss.
         </h1>
-        <p className="text-muted-foreground text-sm md:text-base">
+        <p className="text-muted-foreground text-base md:text-lg">
           Browse collections tailored for home bartenders.
         </p>
-        <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+        <p className="flex flex-wrap gap-x-3 gap-y-1 text-base">
           <Link
             to="/drinks"
             className="text-primary font-medium underline-offset-4 hover:underline"
@@ -78,8 +78,11 @@ export function HomeRoute() {
           const Icon = p.icon;
           return (
             <Link key={p.category} to="/drinks" search={{ cat: p.category }}>
-              <Badge variant="secondary" className="cursor-pointer px-3 py-1.5 text-xs">
-                <Icon className="size-3 shrink-0" aria-hidden />
+              <Badge
+                variant="secondary"
+                className="h-auto min-h-7 cursor-pointer gap-1.5 px-3 py-1.5 text-sm"
+              >
+                <Icon className="size-3.5 shrink-0" aria-hidden />
                 {p.label}
               </Badge>
             </Link>
@@ -100,13 +103,17 @@ export function HomeRoute() {
               <div className="flex flex-col justify-center space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-lg font-semibold md:text-xl">{daily.name}</h3>
-                  <Badge variant="outline">{daily.difficulty.replace("_", " ")}</Badge>
-                  <Badge variant="secondary">{daily.prepMinutes} min</Badge>
+                  <Badge variant="outline" className="h-auto min-h-7 px-3 py-1.5 text-sm">
+                    {daily.difficulty.replace("_", " ")}
+                  </Badge>
+                  <Badge variant="secondary" className="h-auto min-h-7 px-3 py-1.5 text-sm">
+                    {daily.prepMinutes} min
+                  </Badge>
                 </div>
                 <Link
                   to="/drinks/$drinkId"
                   params={{ drinkId: daily.id }}
-                  className="text-primary text-sm font-medium underline-offset-4 hover:underline"
+                  className="text-primary text-base font-medium underline-offset-4 hover:underline"
                 >
                   View recipe
                 </Link>
@@ -121,7 +128,7 @@ export function HomeRoute() {
             <CardTitle className="font-serif text-lg leading-normal md:text-xl">
               In the library
             </CardTitle>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-muted-foreground text-base">
               Drink tags by style — a recipe can appear in more than one.
             </p>
             <p id="library-snapshot-summary" className="sr-only">

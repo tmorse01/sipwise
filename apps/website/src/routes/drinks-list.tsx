@@ -30,13 +30,13 @@ export function DrinksListRoute() {
         <h1 className="text-foreground font-serif text-2xl font-semibold md:text-3xl">
           All drinks
         </h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base">
           {cat ? `Filtered: ${cat.replace("_", " ")}` : "Every recipe in your pocket bar book."}
         </p>
         {cat ? (
           <Link
             to="/drinks"
-            className="text-primary text-sm font-medium underline-offset-4 hover:underline"
+            className="text-primary text-base font-medium underline-offset-4 hover:underline"
           >
             Clear filter
           </Link>
@@ -44,7 +44,7 @@ export function DrinksListRoute() {
       </header>
 
       <div className="space-y-2">
-        <Label className="text-muted-foreground text-xs">Sort</Label>
+        <Label className="text-muted-foreground">Sort</Label>
         <div className="flex flex-wrap gap-2">
           {SORTS.map((s) => (
             <Link
@@ -52,7 +52,7 @@ export function DrinksListRoute() {
               to="/drinks"
               search={{ cat, sort: s.id } as Record<string, string | undefined>}
               className={cn(
-                "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+                "rounded-full border px-3 py-2 text-sm font-medium transition-colors",
                 sort === s.id
                   ? "border-primary bg-primary/15 text-primary"
                   : "border-border text-muted-foreground hover:bg-muted/60",
@@ -65,7 +65,7 @@ export function DrinksListRoute() {
       </div>
 
       {sorted.length === 0 ? (
-        <p className="text-muted-foreground text-sm">No drinks match this filter yet.</p>
+        <p className="text-muted-foreground text-base">No drinks match this filter yet.</p>
       ) : (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {sorted.map((r) => (

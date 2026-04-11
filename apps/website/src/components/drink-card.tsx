@@ -51,27 +51,30 @@ export function DrinkCard({ recipe, className }: DrinkCardProps) {
               />
               <div className="absolute top-2 right-2 z-10">
                 <span
-                  className="inline-flex items-center gap-0.5 rounded-full border border-white/15 bg-black/50 px-2 py-1 text-xs font-medium text-white tabular-nums backdrop-blur-md"
+                  className="inline-flex items-center gap-0.5 rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-sm font-medium text-white tabular-nums backdrop-blur-md"
                   aria-label={`${recipe.rating.toFixed(1)} out of 5 stars`}
                 >
-                  <Star className="size-3.5 fill-current text-white" aria-hidden />
+                  <Star className="size-4 fill-current text-white" aria-hidden />
                   {recipe.rating.toFixed(1)}
                 </span>
               </div>
               <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 p-3">
-                <h3 className="font-serif text-left text-base leading-snug font-semibold text-white drop-shadow-sm md:text-lg line-clamp-2">
+                <h3
+                  className="font-serif w-full min-w-0 truncate text-left text-lg leading-snug font-semibold text-white drop-shadow-sm sm:text-xl"
+                  title={recipe.name}
+                >
                   {recipe.name}
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
-                  <span className="inline-flex items-center rounded-full border border-white/20 bg-black/35 px-2 py-0.5 text-[0.65rem] font-medium text-white/95 backdrop-blur-sm">
+                  <span className="inline-flex items-center rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-xs font-medium text-white/95 backdrop-blur-sm sm:text-sm">
                     {recipe.ingredientCount} ingredients
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/35 px-2 py-0.5 text-[0.65rem] font-medium text-white/95 backdrop-blur-sm">
-                    <Clock className="size-3 shrink-0 opacity-90" aria-hidden />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/35 px-2.5 py-1 text-xs font-medium text-white/95 backdrop-blur-sm sm:text-sm">
+                    <Clock className="size-3.5 shrink-0 opacity-90 sm:size-4" aria-hidden />
                     {recipe.prepMinutes} min
                   </span>
                   {!recipe.alcohol ? (
-                    <span className="inline-flex items-center rounded-full border border-accent/50 bg-accent px-2 py-0.5 text-[0.65rem] font-semibold text-accent-foreground shadow-sm shadow-accent/25">
+                    <span className="inline-flex items-center rounded-full border border-accent/50 bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground shadow-sm shadow-accent/25 sm:text-sm">
                       Zero-proof
                     </span>
                   ) : null}

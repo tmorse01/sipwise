@@ -15,12 +15,12 @@ export function SearchRoute() {
     <div className="space-y-6 pb-6">
       <header className="space-y-2 lg:max-w-2xl">
         <h1 className="text-foreground font-serif text-2xl font-semibold md:text-3xl">Search</h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base">
           Find drinks by ingredient, mood (“refreshing”), or occasion (“party”).
         </p>
       </header>
       <div className="max-w-full space-y-2 md:max-w-xl">
-        <Label htmlFor="q" className="text-muted-foreground text-xs">
+        <Label htmlFor="q" className="text-muted-foreground">
           Search
         </Label>
         <Input
@@ -33,9 +33,9 @@ export function SearchRoute() {
       </div>
       <Separator />
       {q.trim() === "" ? (
-        <p className="text-muted-foreground text-sm">Start typing to see drinks and ideas.</p>
+        <p className="text-muted-foreground text-base">Start typing to see drinks and ideas.</p>
       ) : results.length === 0 ? (
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base">
           No matches — try another ingredient or mood.
         </p>
       ) : (

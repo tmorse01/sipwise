@@ -10,7 +10,7 @@ import { fetchComments, postComment, type CommentItem } from "@/lib/comments-api
 
 const textareaClass = cn(
   "border-input bg-background text-foreground placeholder:text-foreground/50 focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30",
-  "min-h-24 w-full rounded-lg border px-2.5 py-2 text-sm outline-none focus-visible:ring-3",
+  "min-h-24 w-full rounded-lg border px-2.5 py-2 text-base outline-none focus-visible:ring-3",
 );
 
 export function DrinkComments({ recipeId }: { recipeId: string }) {
@@ -66,20 +66,20 @@ export function DrinkComments({ recipeId }: { recipeId: string }) {
   return (
     <Card className="border-border/80">
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-semibold">Comments</CardTitle>
+        <CardTitle className="text-lg font-semibold">Comments</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {loadErr ? (
-          <p className="text-muted-foreground text-sm">{loadErr}</p>
+          <p className="text-muted-foreground text-base">{loadErr}</p>
         ) : comments === null ? (
-          <p className="text-muted-foreground text-sm">Loading…</p>
+          <p className="text-muted-foreground text-base">Loading…</p>
         ) : comments.length === 0 ? (
-          <p className="text-muted-foreground text-sm">No comments yet. Be the first.</p>
+          <p className="text-muted-foreground text-base">No comments yet. Be the first.</p>
         ) : (
           <ul className="space-y-3">
             {comments.map((c) => (
-              <li key={c.id} className="text-sm">
-                <div className="text-muted-foreground mb-0.5 text-xs">
+              <li key={c.id} className="text-base">
+                <div className="text-muted-foreground mb-0.5 text-sm">
                   <span className="text-foreground font-medium">
                     {c.displayName?.trim() || "Anonymous"}
                   </span>
@@ -130,14 +130,14 @@ export function DrinkComments({ recipeId }: { recipeId: string }) {
             <p
               className={
                 formMsg.type === "ok"
-                  ? "text-sm text-emerald-600 dark:text-emerald-400"
-                  : "text-destructive text-sm"
+                  ? "text-base text-emerald-600 dark:text-emerald-400"
+                  : "text-destructive text-base"
               }
             >
               {formMsg.text}
             </p>
           ) : null}
-          <Button type="submit" size="sm" disabled={busy}>
+          <Button type="submit" disabled={busy}>
             {busy ? "Posting…" : "Post comment"}
           </Button>
         </form>

@@ -20,7 +20,7 @@ const CATEGORY_OPTIONS: { id: DrinkCategory; label: string }[] = [
 
 const textareaClass = cn(
   "border-input bg-background text-foreground placeholder:text-foreground/50 focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30",
-  "min-h-28 w-full rounded-lg border px-2.5 py-2 text-sm outline-none focus-visible:ring-3",
+  "min-h-28 w-full rounded-lg border px-2.5 py-2 text-base outline-none focus-visible:ring-3",
 );
 
 export function SubmitRoute() {
@@ -80,12 +80,12 @@ export function SubmitRoute() {
     <div className="mx-auto max-w-lg space-y-6 pb-10 md:max-w-xl">
       <header className="space-y-1">
         <h1 className="font-serif text-2xl font-semibold">Suggest a drink</h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base">
           Share a recipe idea in plain text. We review submissions before adding them to Sipwise.
         </p>
         <Link
           to="/"
-          className="text-primary text-sm font-medium underline-offset-4 hover:underline"
+          className="text-primary text-base font-medium underline-offset-4 hover:underline"
         >
           Back home
         </Link>
@@ -191,10 +191,10 @@ export function SubmitRoute() {
         </div>
 
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">Suggested categories (optional)</legend>
+          <legend className="text-base font-medium">Suggested categories (optional)</legend>
           <div className="flex flex-wrap gap-3">
             {CATEGORY_OPTIONS.map(({ id, label }) => (
-              <label key={id} className="flex items-center gap-2 text-sm">
+              <label key={id} className="flex items-center gap-2 text-base">
                 <Checkbox
                   checked={categories.includes(id)}
                   onCheckedChange={() => toggleCategory(id)}
@@ -209,8 +209,8 @@ export function SubmitRoute() {
           <p
             className={
               message.type === "ok"
-                ? "text-sm text-emerald-600 dark:text-emerald-400"
-                : "text-destructive text-sm"
+                ? "text-base text-emerald-600 dark:text-emerald-400"
+                : "text-destructive text-base"
             }
           >
             {message.text}

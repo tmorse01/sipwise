@@ -33,7 +33,7 @@ export function BottomNav() {
             key={to}
             to={to}
             className={cn(
-              "text-card-foreground/70 hover:text-card-foreground flex flex-1 flex-col items-center justify-center gap-0.5 text-[0.65rem] font-medium transition-colors",
+              "text-card-foreground/70 hover:text-card-foreground flex flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors",
               "lg:flex-none lg:w-full lg:flex-row lg:justify-start lg:gap-3 lg:rounded-lg lg:px-3 lg:py-2.5 lg:text-sm",
               active && "text-primary hover:text-primary lg:bg-primary/12",
             )}

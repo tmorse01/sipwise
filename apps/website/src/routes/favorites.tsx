@@ -40,15 +40,15 @@ export function FavoritesRoute() {
     <div className="space-y-8 pb-6">
       <header className="space-y-2 lg:max-w-2xl">
         <h1 className="text-foreground font-serif text-2xl font-semibold md:text-3xl">Favorites</h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-base">
           Heart drinks from a recipe page — they land here.
         </p>
       </header>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold">Saved drinks</h2>
+        <h2 className="text-base font-semibold">Saved drinks</h2>
         {favoriteRecipes.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             No favorites yet. Open a{" "}
             <Link to="/drinks" className="text-primary underline-offset-4 hover:underline">
               recipe
@@ -63,7 +63,7 @@ export function FavoritesRoute() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="w-full text-xs"
+                  className="w-full text-sm"
                   onClick={() => toggleFavorite(r.id)}
                 >
                   Remove
@@ -78,7 +78,7 @@ export function FavoritesRoute() {
 
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold">Collections</h2>
+          <h2 className="text-base font-semibold">Collections</h2>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <Button size="sm">New collection</Button>
@@ -107,7 +107,7 @@ export function FavoritesRoute() {
         </div>
 
         {state.collections.length === 0 ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-base">
             Create a collection, then add drinks from recipe pages (coming soon) or use favorites as
             your queue.
           </p>
@@ -128,11 +128,11 @@ export function FavoritesRoute() {
                 </CardHeader>
                 <CardContent className="space-y-2">
                   {c.recipeIds.length === 0 ? (
-                    <p className="text-card-foreground/70 text-xs">
+                    <p className="text-card-foreground/70 text-sm">
                       Empty — favorite drinks to build this list.
                     </p>
                   ) : (
-                    <ul className="space-y-1 text-sm">
+                    <ul className="space-y-1 text-base">
                       {c.recipeIds.map((id) => {
                         const r = getRecipeById(id);
                         if (!r) return null;
@@ -165,14 +165,14 @@ function CollectionQuickAdd({ collectionId }: { collectionId: string }) {
   const { toggleRecipeInCollection } = useSipwiseStorage();
   return (
     <div className="space-y-2 pt-2">
-      <p className="text-card-foreground/70 text-xs">Quick add from catalog</p>
+      <p className="text-card-foreground/70 text-sm">Quick add from catalog</p>
       <div className="flex flex-wrap gap-2">
         {RECIPES.slice(0, 6).map((r) => (
           <Button
             key={r.id}
             variant="outline"
-            size="xs"
-            className="text-xs"
+            size="sm"
+            className="text-sm"
             onClick={() => toggleRecipeInCollection(collectionId, r.id)}
           >
             <Plus className="size-3 shrink-0" aria-hidden />

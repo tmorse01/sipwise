@@ -5,7 +5,7 @@ export function ShakerLoader({ label = "Shaking…" }: { label?: string }) {
 
   return (
     <div
-      className="text-muted-foreground flex flex-col items-center gap-3 py-10 text-sm"
+      className="text-muted-foreground flex flex-col items-center gap-3 py-10 text-base"
       role="status"
       aria-live="polite"
     >

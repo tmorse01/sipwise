@@ -68,7 +68,7 @@ export function LibraryCategoryChart({
           axisLine={false}
           tickMargin={compact ? 6 : 8}
           width={compact ? 96 : 108}
-          className={cn("fill-muted-foreground", compact ? "text-[0.65rem]" : "text-xs")}
+          className={cn("fill-muted-foreground", compact ? "text-xs" : "text-sm")}
         />
         <XAxis type="number" dataKey="count" hide />
         <ChartTooltip
