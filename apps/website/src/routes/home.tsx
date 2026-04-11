@@ -23,7 +23,7 @@ function Carousel({ title, recipes }: { title: string; recipes: typeof RECIPES }
   return (
     <section className="space-y-2">
       <h2 className="text-foreground px-1 text-sm font-semibold tracking-wide">{title}</h2>
-      <ScrollArea className="w-full pb-2">
+      <ScrollArea className="w-full py-2 pb-5">
         <div className="flex w-max gap-3 pr-4 pl-1">
           {recipes.slice(0, 8).map((r) => (
             <DrinkCard key={r.id} recipe={r} className="w-44 shrink-0 md:w-48 lg:w-52" />
