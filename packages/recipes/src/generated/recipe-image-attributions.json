@@ -3,9 +3,9 @@
     "recipeId": "whiskey-sour",
     "provider": "unsplash",
     "photoId": "seed-url",
-    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographer": "See photoPageUrl (explicit --seed-url)",
     "photographerUrl": "",
-    "photoPageUrl": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=80"
+    "photoPageUrl": "https://images.unsplash.com/photo-1641074119761-6d9f1187ee5e"
   },
   "old-fashioned": {
     "recipeId": "old-fashioned",
@@ -43,9 +43,9 @@
     "recipeId": "manhattan",
     "provider": "unsplash",
     "photoId": "seed-url",
-    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographer": "See photoPageUrl (explicit --seed-url)",
     "photographerUrl": "",
-    "photoPageUrl": "https://images.unsplash.com/photo-1575023782549-62ca0d244b39?w=800&q=80"
+    "photoPageUrl": "https://images.unsplash.com/photo-1665609951801-ff3f25c0f0f1"
   },
   "aperol-spritz": {
     "recipeId": "aperol-spritz",
@@ -91,17 +91,17 @@
     "recipeId": "penicillin",
     "provider": "unsplash",
     "photoId": "seed-url",
-    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographer": "See photoPageUrl (explicit --seed-url)",
     "photographerUrl": "",
-    "photoPageUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800&q=80"
+    "photoPageUrl": "https://images.unsplash.com/photo-1742974537890-d9002a6ef64c"
   },
   "hot-toddy": {
     "recipeId": "hot-toddy",
     "provider": "unsplash",
     "photoId": "seed-url",
-    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographer": "See photoPageUrl (explicit --seed-url)",
     "photographerUrl": "",
-    "photoPageUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800&q=80"
+    "photoPageUrl": "https://images.unsplash.com/photo-1676037882407-d3ac62533c26"
   },
   "paloma": {
     "recipeId": "paloma",
@@ -115,9 +115,9 @@
     "recipeId": "bees-knees",
     "provider": "unsplash",
     "photoId": "seed-url",
-    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographer": "See photoPageUrl (explicit --seed-url)",
     "photographerUrl": "",
-    "photoPageUrl": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=80"
+    "photoPageUrl": "https://images.unsplash.com/photo-1617524455443-e2c807d80d29"
   },
   "margarita": {
     "recipeId": "margarita",
@@ -131,25 +131,25 @@
     "recipeId": "gin-tonic",
     "provider": "unsplash",
     "photoId": "seed-url",
-    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographer": "See photoPageUrl (explicit --seed-url)",
     "photographerUrl": "",
-    "photoPageUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800&q=80"
+    "photoPageUrl": "https://images.unsplash.com/photo-1602298134483-f4f469306bf6"
   },
   "daiquiri": {
     "recipeId": "daiquiri",
     "provider": "unsplash",
     "photoId": "seed-url",
-    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographer": "See photoPageUrl (explicit --seed-url)",
     "photographerUrl": "",
-    "photoPageUrl": "https://images.unsplash.com/photo-1575023782549-62ca0d244b39?w=800&q=80"
+    "photoPageUrl": "https://images.unsplash.com/photo-1730390772107-6f1a29dd6333"
   },
   "virgin-mojito": {
     "recipeId": "virgin-mojito",
     "provider": "unsplash",
     "photoId": "seed-url",
-    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographer": "See photoPageUrl (explicit --seed-url)",
     "photographerUrl": "",
-    "photoPageUrl": "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=800&q=80"
+    "photoPageUrl": "https://images.unsplash.com/photo-1653542772393-71ffa417b1c4"
   },
   "tom-collins": {
     "recipeId": "tom-collins",
@@ -158,5 +158,805 @@
     "photographer": "See photoPageUrl (migrated from seed imageUrl)",
     "photographerUrl": "",
     "photoPageUrl": "https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=800&q=80"
+  },
+  "mint-julep": {
+    "recipeId": "mint-julep",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/mint-julep/1200/800"
+  },
+  "french-75": {
+    "recipeId": "french-75",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/french-75/1200/800"
+  },
+  "sidecar": {
+    "recipeId": "sidecar",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/sidecar/1200/800"
+  },
+  "cosmopolitan": {
+    "recipeId": "cosmopolitan",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/cosmopolitan/1200/800"
+  },
+  "bloody-mary": {
+    "recipeId": "bloody-mary",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/bloody-mary/1200/800"
+  },
+  "pina-colada": {
+    "recipeId": "pina-colada",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/pina-colada/1200/800"
+  },
+  "mai-tai": {
+    "recipeId": "mai-tai",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/mai-tai/1200/800"
+  },
+  "hurricane": {
+    "recipeId": "hurricane",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/hurricane/1200/800"
+  },
+  "white-russian": {
+    "recipeId": "white-russian",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/white-russian/1200/800"
+  },
+  "black-russian": {
+    "recipeId": "black-russian",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/black-russian/1200/800"
+  },
+  "moscow-mule": {
+    "recipeId": "moscow-mule",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/moscow-mule/1200/800"
+  },
+  "kentucky-mule": {
+    "recipeId": "kentucky-mule",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/kentucky-mule/1200/800"
+  },
+  "mexican-mule": {
+    "recipeId": "mexican-mule",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/mexican-mule/1200/800"
+  },
+  "mimosa": {
+    "recipeId": "mimosa",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/mimosa/1200/800"
+  },
+  "bellini": {
+    "recipeId": "bellini",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/bellini/1200/800"
+  },
+  "tequila-sunrise": {
+    "recipeId": "tequila-sunrise",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/tequila-sunrise/1200/800"
+  },
+  "tommys-margarita": {
+    "recipeId": "tommys-margarita",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/tommys-margarita/1200/800"
+  },
+  "caipirinha": {
+    "recipeId": "caipirinha",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/caipirinha/1200/800"
+  },
+  "greyhound": {
+    "recipeId": "greyhound",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/greyhound/1200/800"
+  },
+  "salty-dog": {
+    "recipeId": "salty-dog",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/salty-dog/1200/800"
+  },
+  "sea-breeze": {
+    "recipeId": "sea-breeze",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/sea-breeze/1200/800"
+  },
+  "bay-breeze": {
+    "recipeId": "bay-breeze",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/bay-breeze/1200/800"
+  },
+  "cape-codder": {
+    "recipeId": "cape-codder",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/cape-codder/1200/800"
+  },
+  "madras": {
+    "recipeId": "madras",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/madras/1200/800"
+  },
+  "screwdriver": {
+    "recipeId": "screwdriver",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/screwdriver/1200/800"
+  },
+  "gimlet": {
+    "recipeId": "gimlet",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/gimlet/1200/800"
+  },
+  "vodka-tonic": {
+    "recipeId": "vodka-tonic",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/vodka-tonic/1200/800"
+  },
+  "john-collins": {
+    "recipeId": "john-collins",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/john-collins/1200/800"
+  },
+  "rob-roy": {
+    "recipeId": "rob-roy",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/rob-roy/1200/800"
+  },
+  "paper-plane": {
+    "recipeId": "paper-plane",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/paper-plane/1200/800"
+  },
+  "gold-rush": {
+    "recipeId": "gold-rush",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/gold-rush/1200/800"
+  },
+  "brown-derby": {
+    "recipeId": "brown-derby",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/brown-derby/1200/800"
+  },
+  "whiskey-smash": {
+    "recipeId": "whiskey-smash",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/whiskey-smash/1200/800"
+  },
+  "new-york-sour": {
+    "recipeId": "new-york-sour",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/new-york-sour/1200/800"
+  },
+  "irish-coffee": {
+    "recipeId": "irish-coffee",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/irish-coffee/1200/800"
+  },
+  "white-lady": {
+    "recipeId": "white-lady",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/white-lady/1200/800"
+  },
+  "vesper": {
+    "recipeId": "vesper",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/vesper/1200/800"
+  },
+  "dry-martini": {
+    "recipeId": "dry-martini",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/dry-martini/1200/800"
+  },
+  "bronx": {
+    "recipeId": "bronx",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/bronx/1200/800"
+  },
+  "el-diablo": {
+    "recipeId": "el-diablo",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/el-diablo/1200/800"
+  },
+  "cuba-libre": {
+    "recipeId": "cuba-libre",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/cuba-libre/1200/800"
+  },
+  "tequila-soda": {
+    "recipeId": "tequila-soda",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/tequila-soda/1200/800"
+  },
+  "ranch-water": {
+    "recipeId": "ranch-water",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/ranch-water/1200/800"
+  },
+  "amaretto-sour": {
+    "recipeId": "amaretto-sour",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/amaretto-sour/1200/800"
+  },
+  "pisco-sour": {
+    "recipeId": "pisco-sour",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/pisco-sour/1200/800"
+  },
+  "aviation": {
+    "recipeId": "aviation",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/aviation/1200/800"
+  },
+  "last-word": {
+    "recipeId": "last-word",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/last-word/1200/800"
+  },
+  "corpse-reviver-2": {
+    "recipeId": "corpse-reviver-2",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/corpse-reviver-2/1200/800"
+  },
+  "between-the-sheets": {
+    "recipeId": "between-the-sheets",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/between-the-sheets/1200/800"
+  },
+  "barracuda": {
+    "recipeId": "barracuda",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/barracuda/1200/800"
+  },
+  "painkiller": {
+    "recipeId": "painkiller",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/painkiller/1200/800"
+  },
+  "jungle-bird": {
+    "recipeId": "jungle-bird",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/jungle-bird/1200/800"
+  },
+  "basil-smash": {
+    "recipeId": "basil-smash",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/basil-smash/1200/800"
+  },
+  "southside": {
+    "recipeId": "southside",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/southside/1200/800"
+  },
+  "eastside": {
+    "recipeId": "eastside",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/eastside/1200/800"
+  },
+  "cucumber-gimlet": {
+    "recipeId": "cucumber-gimlet",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/cucumber-gimlet/1200/800"
+  },
+  "rum-old-fashioned": {
+    "recipeId": "rum-old-fashioned",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/rum-old-fashioned/1200/800"
+  },
+  "tequila-old-fashioned": {
+    "recipeId": "tequila-old-fashioned",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/tequila-old-fashioned/1200/800"
+  },
+  "sazerac": {
+    "recipeId": "sazerac",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/sazerac/1200/800"
+  },
+  "vieux-carre": {
+    "recipeId": "vieux-carre",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/vieux-carre/1200/800"
+  },
+  "hemingway-daiquiri": {
+    "recipeId": "hemingway-daiquiri",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/hemingway-daiquiri/1200/800"
+  },
+  "dirty-martini": {
+    "recipeId": "dirty-martini",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/dirty-martini/1200/800"
+  },
+  "clover-club": {
+    "recipeId": "clover-club",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/clover-club/1200/800"
+  },
+  "bramble": {
+    "recipeId": "bramble",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/bramble/1200/800"
+  },
+  "french-martini": {
+    "recipeId": "french-martini",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/french-martini/1200/800"
+  },
+  "kamikaze": {
+    "recipeId": "kamikaze",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/kamikaze/1200/800"
+  },
+  "lemon-drop-martini": {
+    "recipeId": "lemon-drop-martini",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/lemon-drop-martini/1200/800"
+  },
+  "woowoo": {
+    "recipeId": "woowoo",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/woowoo/1200/800"
+  },
+  "sex-on-the-beach": {
+    "recipeId": "sex-on-the-beach",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/sex-on-the-beach/1200/800"
+  },
+  "zombie": {
+    "recipeId": "zombie",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/zombie/1200/800"
+  },
+  "singapore-sling": {
+    "recipeId": "singapore-sling",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/singapore-sling/1200/800"
+  },
+  "aperol-sour": {
+    "recipeId": "aperol-sour",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/aperol-sour/1200/800"
+  },
+  "mezcal-margarita": {
+    "recipeId": "mezcal-margarita",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/mezcal-margarita/1200/800"
+  },
+  "mezcal-mule": {
+    "recipeId": "mezcal-mule",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/mezcal-mule/1200/800"
+  },
+  "jack-rose": {
+    "recipeId": "jack-rose",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/jack-rose/1200/800"
+  },
+  "ward-8": {
+    "recipeId": "ward-8",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/ward-8/1200/800"
+  },
+  "sangria": {
+    "recipeId": "sangria",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/sangria/1200/800"
+  },
+  "kir": {
+    "recipeId": "kir",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/kir/1200/800"
+  },
+  "kir-royale": {
+    "recipeId": "kir-royale",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/kir-royale/1200/800"
+  },
+  "bellini-rossini": {
+    "recipeId": "bellini-rossini",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/bellini-rossini/1200/800"
+  },
+  "limoncello-spritz": {
+    "recipeId": "limoncello-spritz",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/limoncello-spritz/1200/800"
+  },
+  "aperol-tequila-spritz": {
+    "recipeId": "aperol-tequila-spritz",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/aperol-tequila-spritz/1200/800"
+  },
+  "dark-n-stormy-151": {
+    "recipeId": "dark-n-stormy-151",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/dark-n-stormy-151/1200/800"
+  },
+  "canchanchara": {
+    "recipeId": "canchanchara",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/canchanchara/1200/800"
+  },
+  "ti-punch": {
+    "recipeId": "ti-punch",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/ti-punch/1200/800"
+  },
+  "corn-n-oil": {
+    "recipeId": "corn-n-oil",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/corn-n-oil/1200/800"
+  },
+  "queens-park-swizzle": {
+    "recipeId": "queens-park-swizzle",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/queens-park-swizzle/1200/800"
+  },
+  "naked-and-famous": {
+    "recipeId": "naked-and-famous",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/naked-and-famous/1200/800"
+  },
+  "lemon-ginger-fizz": {
+    "recipeId": "lemon-ginger-fizz",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/lemon-ginger-fizz/1200/800"
+  },
+  "cranberry-spritzer": {
+    "recipeId": "cranberry-spritzer",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/cranberry-spritzer/1200/800"
+  },
+  "grapefruit-soda-cooler": {
+    "recipeId": "grapefruit-soda-cooler",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/grapefruit-soda-cooler/1200/800"
+  },
+  "arnold-palmer": {
+    "recipeId": "arnold-palmer",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/arnold-palmer/1200/800"
+  },
+  "shirley-temple-black": {
+    "recipeId": "shirley-temple-black",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/shirley-temple-black/1200/800"
+  },
+  "pineapple-mint-agua": {
+    "recipeId": "pineapple-mint-agua",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/pineapple-mint-agua/1200/800"
+  },
+  "berry-lemonade-spritz": {
+    "recipeId": "berry-lemonade-spritz",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/berry-lemonade-spritz/1200/800"
+  },
+  "iced-coffee-tonic": {
+    "recipeId": "iced-coffee-tonic",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/iced-coffee-tonic/1200/800"
+  },
+  "rose-lemonade": {
+    "recipeId": "rose-lemonade",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/rose-lemonade/1200/800"
+  },
+  "spiced-cider-mocktail": {
+    "recipeId": "spiced-cider-mocktail",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/spiced-cider-mocktail/1200/800"
+  },
+  "mint-grapefruit-fizz": {
+    "recipeId": "mint-grapefruit-fizz",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/mint-grapefruit-fizz/1200/800"
+  },
+  "orange-blossom-cooler": {
+    "recipeId": "orange-blossom-cooler",
+    "provider": "pexels",
+    "photoId": "lorem-picsum",
+    "photographer": "Lorem Picsum (placeholder seed image)",
+    "photographerUrl": "https://picsum.photos/",
+    "photoPageUrl": "https://picsum.photos/seed/orange-blossom-cooler/1200/800"
   }
 }

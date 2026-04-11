@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
+import { DrinkComments } from "@/components/drink-comments";
 import { formatAmount, scaleFactor, scaleIngredientValue } from "@/lib/recipe-domain";
 import { useSipwiseStorage } from "@/lib/sipwise-storage";
 
@@ -199,6 +200,8 @@ export function DrinkDetailRoute() {
           </section>
         ) : null}
       </div>
+
+      <DrinkComments recipeId={recipe.id} />
     </div>
   );
 }

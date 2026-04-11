@@ -1,4 +1,5 @@
 import type { IngredientLine, Recipe } from "./types.ts";
+import { MORE_RECIPES } from "./recipes-more.ts";
 
 function li(
   id: string,
@@ -482,7 +483,7 @@ export const RAW_RECIPES: Recipe[] = [
     alcohol: true,
     moods: ["strong", "warming"],
     occasions: ["solo unwind"],
-    barIngredientIds: ["whiskey_bourbon", "lemon", "honey_syrup"],
+    barIngredientIds: ["scotch", "lemon", "honey_syrup", "ginger_syrup"],
     ingredientCount: 4,
     newness: 40,
   },
@@ -603,4 +604,5 @@ export const RAW_RECIPES: Recipe[] = [
     ingredientCount: 3,
     newness: 68,
   },
+  ...MORE_RECIPES,
 ];

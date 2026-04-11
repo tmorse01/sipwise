@@ -1,12 +1,14 @@
 import { createRootRoute, createRoute, createRouter, Outlet } from "@tanstack/react-router";
 
 import { BottomNav } from "@/components/bottom-nav";
+import { AdminSubmissionsRoute } from "@/routes/admin-submissions";
 import { DrinkDetailRoute } from "@/routes/drink-detail";
 import { DrinksListRoute } from "@/routes/drinks-list";
 import { FavoritesRoute } from "@/routes/favorites";
 import { HomeRoute } from "@/routes/home";
 import { MyBarRoute } from "@/routes/my-bar";
 import { SearchRoute } from "@/routes/search";
+import { SubmitRoute } from "@/routes/submit";
 
 const rootRoute = createRootRoute({
   component: () => (
@@ -60,12 +62,26 @@ const favoritesRoute = createRoute({
   component: FavoritesRoute,
 });
 
+const submitRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "submit",
+  component: SubmitRoute,
+});
+
+const adminSubmissionsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "admin/submissions",
+  component: AdminSubmissionsRoute,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   drinksRoute.addChildren([drinksIndexRoute, drinkDetailRoute]),
   searchRoute,
   myBarRoute,
   favoritesRoute,
+  submitRoute,
+  adminSubmissionsRoute,
 ]);
 
 export const router = createRouter({ routeTree });

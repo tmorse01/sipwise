@@ -1,0 +1,18 @@
+# Sipwise: static site + Netlify Functions (see apps/website/netlify/functions).
+# Local: from repo root, run `pnpm exec netlify dev` (links Blobs + runs Vite).
+# Env (Netlify UI): ADMIN_PASSWORD, ADMIN_JWT_SECRET
+
+[build]
+command = "pnpm exec vp install && pnpm exec vp run website#build"
+publish = "apps/website/dist"
+functions = "apps/website/netlify/functions"
+
+[functions]
+node_bundler = "esbuild"
+
+# From repo root: `pnpm exec netlify dev` (installs CLI from apps/website if linked as base).
+# Or from apps/website: `pnpm run dev:netlify` after `netlify link`.
+[dev]
+command = "pnpm exec vp run website#dev"
+targetPort = 5173
+functions = "apps/website/netlify/functions"

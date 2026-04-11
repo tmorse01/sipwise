@@ -5,7 +5,13 @@
  * Bootstrap without keys: `--from-seed-urls` re-downloads each recipe’s current `imageUrl`
  * (e.g. existing Unsplash CDN links), converts to WebP, and writes minimal attribution rows.
  *
- * Usage: vp run recipe-images#fetch -- [--only=id1,id2] [--force] [--from-seed-urls] [--query id::search ...]
+ * Usage: vp run recipe-images#fetch -- [--only=id1,id2] [--force] [--from-seed-urls]
+ *   [--query id::search ...] [--seed-url id::https://... ...] [--lorem-picsum]
+ *
+ * `--seed-url` downloads a specific image URL for that recipe (no API key). Repeatable.
+ * Useful when bundled `imageUrl` paths must stay `/recipes/*.webp` but assets need replacing.
+ *
+ * `--lorem-picsum` downloads a deterministic placeholder from picsum.photos per recipe id (no API key).
  */
 import { constants } from "node:fs";
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
@@ -45,7 +51,18 @@ function parseArgs(argv: string[]) {
   let only: string[] | null = null;
   let force = false;
   let fromSeedUrls = false;
+  let loremPicsum = false;
   const queryOverrides: Record<string, string> = {};
+  const seedUrlOverrides: Record<string, string> = {};
+
+  function parseIdUrlSpec(spec: string, into: Record<string, string>) {
+    const sep = spec.indexOf("::");
+    if (sep > 0) {
+      const id = spec.slice(0, sep).trim();
+      const v = spec.slice(sep + 2).trim();
+      if (id && v) into[id] = v;
+    }
+  }
 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
@@ -79,10 +96,16 @@ function parseArgs(argv: string[]) {
         const q = spec.slice(sep + 2).trim();
         if (id && q) queryOverrides[id] = q;
       }
+    } else if (a === "--seed-url" && argv[i + 1]) {
+      parseIdUrlSpec(argv[++i]!, seedUrlOverrides);
+    } else if (a.startsWith("--seed-url=")) {
+      parseIdUrlSpec(a.slice(11), seedUrlOverrides);
+    } else if (a === "--lorem-picsum") {
+      loremPicsum = true;
     }
   }
 
-  return { only, force, fromSeedUrls, queryOverrides };
+  return { only, force, fromSeedUrls, loremPicsum, queryOverrides, seedUrlOverrides };
 }
 
 function defaultSearchQuery(recipeName: string, alcohol: boolean): string {
@@ -188,14 +211,21 @@ async function saveWebpFromBuffer(buf: Buffer, outPath: string) {
     .toFile(outPath);
 }
 
+function loremPicsumUrl(recipeId: string): string {
+  return `https://picsum.photos/seed/${encodeURIComponent(recipeId)}/${MAX_WIDTH}/800`;
+}
+
 async function main() {
-  const { only, force, fromSeedUrls, queryOverrides } = parseArgs(process.argv.slice(2));
+  const { only, force, fromSeedUrls, loremPicsum, queryOverrides, seedUrlOverrides } = parseArgs(
+    process.argv.slice(2),
+  );
   const unsplashKey = process.env.UNSPLASH_ACCESS_KEY?.trim();
   const pexelsKey = process.env.PEXELS_API_KEY?.trim();
+  const hasExplicitSeeds = Object.keys(seedUrlOverrides).length > 0;
 
-  if (!fromSeedUrls && !unsplashKey && !pexelsKey) {
+  if (!fromSeedUrls && !unsplashKey && !pexelsKey && !hasExplicitSeeds && !loremPicsum) {
     console.error(
-      "Set UNSPLASH_ACCESS_KEY and/or PEXELS_API_KEY, or pass --from-seed-urls to migrate existing recipe imageUrl links.",
+      "Set UNSPLASH_ACCESS_KEY and/or PEXELS_API_KEY, pass --from-seed-urls, pass --lorem-picsum, or pass --seed-url id::https://... for recipes to fetch without API keys.",
     );
     process.exit(1);
   }
@@ -230,7 +260,25 @@ async function main() {
     let buf: Buffer | null = null;
     let attr: Attribution | null = null;
 
-    if (fromSeedUrls) {
+    const explicitSeed = seedUrlOverrides[recipe.id];
+    if (explicitSeed) {
+      console.log(`seed-url: ${recipe.id}`);
+      buf = await fetchImageBytes(explicitSeed);
+      if (buf) {
+        attr = {
+          recipeId: recipe.id,
+          provider: "unsplash",
+          photoId: "seed-url",
+          photographer: "See photoPageUrl (explicit --seed-url)",
+          photographerUrl: "",
+          photoPageUrl: explicitSeed.split("?")[0] ?? explicitSeed,
+        };
+      } else {
+        console.error(`seed-url fetch failed: ${recipe.id}`);
+      }
+    }
+
+    if (!buf && fromSeedUrls) {
       console.log(`seed URL: ${recipe.id}`);
       buf = await fetchImageBytes(recipe.imageUrl);
       if (buf) {
@@ -246,7 +294,7 @@ async function main() {
     }
 
     const query = queryOverrides[recipe.id] ?? defaultSearchQuery(recipe.name, recipe.alcohol);
-    if (!fromSeedUrls) {
+    if (!fromSeedUrls && !buf) {
       console.log(`fetch: ${recipe.id} — "${query}"`);
     }
 
@@ -287,6 +335,23 @@ async function main() {
             photoPageUrl: photo.url,
           };
         }
+      }
+    }
+
+    if (!buf && loremPicsum) {
+      await sleep(150);
+      const url = loremPicsumUrl(recipe.id);
+      console.log(`lorem-picsum: ${recipe.id}`);
+      buf = await fetchImageBytes(url);
+      if (buf) {
+        attr = {
+          recipeId: recipe.id,
+          provider: "pexels",
+          photoId: "lorem-picsum",
+          photographer: "Lorem Picsum (placeholder seed image)",
+          photographerUrl: "https://picsum.photos/",
+          photoPageUrl: url,
+        };
       }
     }
 

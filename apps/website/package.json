@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
+    "dev:netlify": "netlify dev",
     "build": "tsc && vp build",
     "preview": "vp preview"
   },
   "dependencies": {
+    "@netlify/blobs": "^10.1.0",
+    "@netlify/functions": "^5.1.0",
     "@radix-ui/react-checkbox": "catalog:",
     "@radix-ui/react-dialog": "catalog:",
     "@radix-ui/react-label": "catalog:",
@@ -22,6 +25,7 @@
     "@tanstack/react-router": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
+    "jose": "^6.0.10",
     "lucide-react": "catalog:",
     "motion": "catalog:",
     "radix-ui": "catalog:",
@@ -37,6 +41,7 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "netlify-cli": "^23.9.1",
     "tailwindcss": "catalog:",
     "tw-animate-css": "catalog:",
     "typescript": "~6.0.2",

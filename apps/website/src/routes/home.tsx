@@ -53,12 +53,20 @@ export function HomeRoute() {
         <p className="text-muted-foreground text-sm md:text-base">
           Browse collections tailored for home bartenders.
         </p>
-        <Link
-          to="/drinks"
-          className="text-primary text-sm font-medium underline-offset-4 hover:underline"
-        >
-          See all drinks
-        </Link>
+        <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+          <Link
+            to="/drinks"
+            className="text-primary font-medium underline-offset-4 hover:underline"
+          >
+            See all drinks
+          </Link>
+          <Link
+            to="/submit"
+            className="text-primary font-medium underline-offset-4 hover:underline"
+          >
+            Suggest a drink
+          </Link>
+        </p>
       </header>
 
       <div className="flex flex-wrap gap-2">
@@ -77,7 +85,9 @@ export function HomeRoute() {
 
       <Card className="border-border bg-card/80 overflow-hidden">
         <CardHeader className="pb-2">
-          <CardTitle className="font-serif text-lg md:text-xl">Daily suggestion</CardTitle>
+          <CardTitle className="mb-1 font-serif text-lg leading-normal md:text-xl">
+            Daily suggestion
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg lg:aspect-[4/3] lg:max-h-[min(100%,22rem)]">
