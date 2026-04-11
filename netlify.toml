@@ -5,14 +5,15 @@
 [build]
 command = "pnpm exec vp install && pnpm exec vp run website#build"
 publish = "apps/website/dist"
-functions = "apps/website/netlify/functions"
 
+# Paths are relative to the repo root (where this file lives).
 [functions]
+directory = "apps/website/netlify/functions"
 node_bundler = "esbuild"
 
-# From repo root: `pnpm exec netlify dev` (installs CLI from apps/website if linked as base).
-# Or from apps/website: `pnpm run dev:netlify` after `netlify link`.
+# With both `command` and `targetPort`, Netlify requires `framework = "#custom"`
+# or function routes may404 locally. See Netlify file-based configuration [dev] section.
 [dev]
 command = "pnpm exec vp run website#dev"
 targetPort = 5173
-functions = "apps/website/netlify/functions"
+framework = "#custom"
