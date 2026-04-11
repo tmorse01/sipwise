@@ -4,31 +4,31 @@ overview: "A one-shot build playbook for SIPWISE on the existing Vite+ monorepo:
 todos:
   - id: scaffold-react
     content: Migrate apps/website from vanilla TS to React (entry, tsconfig JSX, remove template files).
-    status: in_progress
+    status: completed
   - id: tailwind-shadcn
     content: Add Tailwind + shadcn/ui primitives; map brand tokens to theme/CSS variables.
-    status: pending
+    status: completed
   - id: router-shell
     content: Configure TanStack Router with root layout and bottom nav; add all route stubs.
-    status: pending
+    status: completed
   - id: pkg-recipes
     content: Create packages/recipes with types, optional Zod validation, and seed recipe dataset.
-    status: pending
+    status: completed
   - id: domain-logic
     content: Implement scaling, unit conversion, search/filter, and My Bar matching as pure functions + hooks.
-    status: pending
+    status: completed
   - id: screens
     content: Build Home, Drink list, Drink detail, Search, My Bar, Favorites/collections to docs/project.md structure.
-    status: pending
+    status: completed
   - id: persistence
     content: Add versioned localStorage repositories for favorites, collections, and My Bar state.
-    status: pending
+    status: completed
   - id: motion-a11y
     content: Add Motion micro-interactions with prefers-reduced-motion fallbacks.
-    status: pending
+    status: completed
   - id: quality
     content: Run vp install / vp check / vp test; fix lint/types and basic a11y.
-    status: pending
+    status: completed
 isProject: false
 ---
 

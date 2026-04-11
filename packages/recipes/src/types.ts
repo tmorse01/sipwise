@@ -49,6 +49,8 @@ export interface Recipe {
   barIngredientIds: string[];
   seasonal?: boolean;
   ingredientCount: number;
+  /** Higher = newer for list “New” sort */
+  newness: number;
 }
 
 export interface BarIngredient {

@@ -1,0 +1,162 @@
+{
+  "whiskey-sour": {
+    "recipeId": "whiskey-sour",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=80"
+  },
+  "old-fashioned": {
+    "recipeId": "old-fashioned",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1597075687490-8f673c6c17f6?w=800&q=80"
+  },
+  "mojito": {
+    "recipeId": "mojito",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=800&q=80"
+  },
+  "negroni": {
+    "recipeId": "negroni",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&q=80"
+  },
+  "espresso-martini": {
+    "recipeId": "espresso-martini",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80"
+  },
+  "manhattan": {
+    "recipeId": "manhattan",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1575023782549-62ca0d244b39?w=800&q=80"
+  },
+  "aperol-spritz": {
+    "recipeId": "aperol-spritz",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80"
+  },
+  "shirley-temple": {
+    "recipeId": "shirley-temple",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=800&q=80"
+  },
+  "cucumber-cooler": {
+    "recipeId": "cucumber-cooler",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&q=80"
+  },
+  "dark-stormy": {
+    "recipeId": "dark-stormy",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=800&q=80"
+  },
+  "boulevardier": {
+    "recipeId": "boulevardier",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=800&q=80"
+  },
+  "penicillin": {
+    "recipeId": "penicillin",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800&q=80"
+  },
+  "hot-toddy": {
+    "recipeId": "hot-toddy",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800&q=80"
+  },
+  "paloma": {
+    "recipeId": "paloma",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80"
+  },
+  "bees-knees": {
+    "recipeId": "bees-knees",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&q=80"
+  },
+  "margarita": {
+    "recipeId": "margarita",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=800&q=80"
+  },
+  "gin-tonic": {
+    "recipeId": "gin-tonic",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800&q=80"
+  },
+  "daiquiri": {
+    "recipeId": "daiquiri",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1575023782549-62ca0d244b39?w=800&q=80"
+  },
+  "virgin-mojito": {
+    "recipeId": "virgin-mojito",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=800&q=80"
+  },
+  "tom-collins": {
+    "recipeId": "tom-collins",
+    "provider": "unsplash",
+    "photoId": "seed-url",
+    "photographer": "See photoPageUrl (migrated from seed imageUrl)",
+    "photographerUrl": "",
+    "photoPageUrl": "https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=800&q=80"
+  }
+}

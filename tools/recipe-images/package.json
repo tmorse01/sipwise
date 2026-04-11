@@ -1,0 +1,18 @@
+{
+  "name": "recipe-images",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "tsx src/fetch.ts"
+  },
+  "dependencies": {
+    "@sipwise/recipes": "workspace:*",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "^4.21.0",
+    "typescript": "~6.0.2"
+  }
+}

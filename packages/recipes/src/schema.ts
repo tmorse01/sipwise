@@ -40,6 +40,7 @@ export const recipeSchema = z.object({
   barIngredientIds: z.array(z.string()),
   seasonal: z.boolean().optional(),
   ingredientCount: z.number().int().nonnegative(),
+  newness: z.number().int().nonnegative(),
 });
 
 export const recipesArraySchema = z.array(recipeSchema);
