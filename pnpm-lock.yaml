@@ -150,9 +150,6 @@ importers:
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
-      jose:
-        specifier: ^6.0.10
-        version: 6.2.2
       lucide-react:
         specifier: 'catalog:'
         version: 1.8.0(react@19.2.5)
@@ -174,9 +171,6 @@ importers:
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.5.0
-      zod:
-        specifier: 'catalog:'
-        version: 4.3.6
     devDependencies:
       '@tailwindcss/vite':
         specifier: 'catalog:'

@@ -3,7 +3,7 @@ import type { Context } from "@netlify/functions";
 
 import { requireAdmin } from "../lib/auth.ts";
 import { json, jsonError } from "../lib/http.ts";
-import { adminDeleteBodySchema } from "../lib/schemas.ts";
+import { parseAdminDeleteBody } from "../lib/schemas.ts";
 import { SUBMISSIONS_STORE } from "../lib/stores.ts";
 
 const SUB_PREFIX = "sub/";
@@ -23,8 +23,8 @@ export default async function handler(req: Request, _context: Context): Promise<
     return jsonError("Invalid JSON", 400);
   }
 
-  const parsed = adminDeleteBodySchema.safeParse(body);
-  if (!parsed.success) {
+  const parsed = parseAdminDeleteBody(body);
+  if (!parsed.ok) {
     return jsonError("Invalid input", 400);
   }
 

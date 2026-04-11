@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { json, jsonError } from "../lib/http.ts";
 import { clientIp, rateLimitBlobKey } from "../lib/ip.ts";
 import { allowRateLimit } from "../lib/rate-limit.ts";
-import { type SubmissionRecord, submitRecipeBodySchema } from "../lib/schemas.ts";
+import { type SubmissionRecord, parseSubmitRecipeBody } from "../lib/schemas.ts";
 import { SUBMISSIONS_STORE } from "../lib/stores.ts";
 
 const RL_PREFIX = "rl:submit:";
@@ -24,9 +24,9 @@ export default async function handler(req: Request, _context: Context): Promise<
     return jsonError("Invalid JSON", 400);
   }
 
-  const parsed = submitRecipeBodySchema.safeParse(body);
-  if (!parsed.success) {
-    return jsonError(parsed.error.issues.map((i) => i.message).join("; ") || "Invalid input", 400);
+  const parsed = parseSubmitRecipeBody(body);
+  if (!parsed.ok) {
+    return jsonError(parsed.error, 400);
   }
 
   const data = parsed.data;

@@ -1,13 +1,13 @@
 import { getStore } from "@netlify/blobs";
 import type { Context } from "@netlify/functions";
-import { getRecipeById } from "@sipwise/recipes";
+import { isValidRecipeId } from "../lib/recipe-ids.ts";
 import { randomUUID } from "node:crypto";
 
 import { json, jsonError } from "../lib/http.ts";
 import { clientIp, rateLimitBlobKey } from "../lib/ip.ts";
 import { allowRateLimit } from "../lib/rate-limit.ts";
 import type { CommentItem, CommentsFile } from "../lib/schemas.ts";
-import { postCommentBodySchema } from "../lib/schemas.ts";
+import { parsePostCommentBody } from "../lib/schemas.ts";
 import { sanitizeText, tooManyUrls } from "../lib/sanitize.ts";
 import { COMMENTS_STORE } from "../lib/stores.ts";
 
@@ -57,9 +57,9 @@ export default async function handler(req: Request, _context: Context): Promise<
     return jsonError("Invalid JSON", 400);
   }
 
-  const parsed = postCommentBodySchema.safeParse(body);
-  if (!parsed.success) {
-    return jsonError(parsed.error.issues.map((i) => i.message).join("; ") || "Invalid input", 400);
+  const parsed = parsePostCommentBody(body);
+  if (!parsed.ok) {
+    return jsonError(parsed.error, 400);
   }
 
   const data = parsed.data;
@@ -72,7 +72,7 @@ export default async function handler(req: Request, _context: Context): Promise<
     return jsonError("Invalid recipeId", 400);
   }
 
-  if (!getRecipeById(recipeId)) {
+  if (!isValidRecipeId(recipeId)) {
     return jsonError("Not found", 404);
   }
 

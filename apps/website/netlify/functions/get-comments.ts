@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import type { Context } from "@netlify/functions";
-import { getRecipeById } from "@sipwise/recipes";
+import { isValidRecipeId } from "../lib/recipe-ids.ts";
 
 import { json, jsonError } from "../lib/http.ts";
 import type { CommentsFile } from "../lib/schemas.ts";
@@ -23,7 +23,7 @@ export default async function handler(req: Request, _context: Context): Promise<
     return jsonError("Invalid recipeId", 400);
   }
 
-  if (!getRecipeById(recipeId)) {
+  if (!isValidRecipeId(recipeId)) {
     return jsonError("Not found", 404);
   }
 

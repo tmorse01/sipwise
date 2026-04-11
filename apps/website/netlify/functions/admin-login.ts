@@ -2,7 +2,7 @@ import type { Context } from "@netlify/functions";
 
 import { signAdminJwt } from "../lib/auth.ts";
 import { json, jsonError } from "../lib/http.ts";
-import { adminLoginBodySchema } from "../lib/schemas.ts";
+import { parseAdminLoginBody } from "../lib/schemas.ts";
 
 export default async function handler(req: Request, _context: Context): Promise<Response> {
   if (req.method !== "POST") {
@@ -21,8 +21,8 @@ export default async function handler(req: Request, _context: Context): Promise<
     return jsonError("Invalid JSON", 400);
   }
 
-  const parsed = adminLoginBodySchema.safeParse(body);
-  if (!parsed.success) {
+  const parsed = parseAdminLoginBody(body);
+  if (!parsed.ok) {
     return jsonError("Invalid input", 400);
   }
 
