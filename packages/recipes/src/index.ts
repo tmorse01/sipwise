@@ -6,6 +6,7 @@ export type {
   Amount,
   BarIngredient,
   BarIngredientIcon,
+  BarIngredientSection,
   DrinkCategory,
   FlavorProfile,
   IngredientLine,
@@ -13,6 +14,15 @@ export type {
   SortMode,
 } from "./types.ts";
 export { recipeSchema, recipesArraySchema } from "./schema.ts";
+export {
+  BAR_INGREDIENT_SECTION_LABELS,
+  BAR_INGREDIENT_SECTION_ORDER,
+} from "./bar-ingredient-sections.ts";
+export {
+  CORE_BAR_INGREDIENT_TOP_N,
+  getBarIngredientRecipeCounts,
+  getCoreBarIngredientIds,
+} from "./bar-ingredient-popularity.ts";
 export { BAR_INGREDIENTS } from "./bar-ingredients.ts";
 
 export const RECIPES: Recipe[] = recipesArraySchema.parse(RAW_RECIPES);

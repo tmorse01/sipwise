@@ -3,11 +3,14 @@ import { RECIPES } from "@sipwise/recipes";
 import type { DrinkCategory } from "@sipwise/recipes";
 import { Cherry, Flame, Leaf, Martini, Snowflake, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useMemo } from "react";
 
 import { DrinkCard } from "@/components/drink-card";
+import { LibraryCategoryChart } from "@/components/library-category-chart";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { countRecipesByCategory } from "@/lib/recipe-stats";
 
 const PILL_FILTERS: { label: string; category: DrinkCategory; icon: LucideIcon }[] = [
   { label: "Classic", category: "classic", icon: Martini },
@@ -36,6 +39,7 @@ function Carousel({ title, recipes }: { title: string; recipes: typeof RECIPES }
 }
 
 export function HomeRoute() {
+  const categoryCounts = useMemo(() => countRecipesByCategory(RECIPES), []);
   const quickFive = RECIPES.filter((r) => r.prepMinutes <= 5);
   const zeroProof = RECIPES.filter((r) => !r.alcohol);
   const threeIng = RECIPES.filter((r) => r.ingredientCount <= 3);
@@ -84,28 +88,49 @@ export function HomeRoute() {
       </div>
 
       <Card className="border-border bg-card/80 overflow-hidden">
-        <CardHeader className="pb-2">
-          <CardTitle className="mb-1 font-serif text-lg leading-normal md:text-xl">
-            Daily suggestion
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg lg:aspect-[4/3] lg:max-h-[min(100%,22rem)]">
-            <img src={daily.imageUrl} alt="" className="size-full object-cover" />
-          </div>
-          <div className="flex flex-col justify-center space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-lg font-semibold md:text-xl">{daily.name}</h3>
-              <Badge variant="outline">{daily.difficulty.replace("_", " ")}</Badge>
-              <Badge variant="secondary">{daily.prepMinutes} min</Badge>
+        <CardContent className="grid grid-cols-1 gap-8 py-6 lg:grid-cols-2 lg:items-start lg:gap-10">
+          <div className="space-y-4">
+            <CardTitle className="font-serif text-lg leading-normal md:text-xl">
+              Daily suggestion
+            </CardTitle>
+            <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg lg:aspect-[4/3] lg:max-h-[min(100%,20rem)]">
+                <img src={daily.imageUrl} alt="" className="size-full object-cover" />
+              </div>
+              <div className="flex flex-col justify-center space-y-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-lg font-semibold md:text-xl">{daily.name}</h3>
+                  <Badge variant="outline">{daily.difficulty.replace("_", " ")}</Badge>
+                  <Badge variant="secondary">{daily.prepMinutes} min</Badge>
+                </div>
+                <Link
+                  to="/drinks/$drinkId"
+                  params={{ drinkId: daily.id }}
+                  className="text-primary text-sm font-medium underline-offset-4 hover:underline"
+                >
+                  View recipe
+                </Link>
+              </div>
             </div>
-            <Link
-              to="/drinks/$drinkId"
-              params={{ drinkId: daily.id }}
-              className="text-primary text-sm font-medium underline-offset-4 hover:underline"
-            >
-              View recipe
-            </Link>
+          </div>
+
+          <div
+            className="border-border flex flex-col gap-3 border-t pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10"
+            aria-describedby="library-snapshot-summary"
+          >
+            <CardTitle className="font-serif text-lg leading-normal md:text-xl">
+              In the library
+            </CardTitle>
+            <p className="text-muted-foreground text-sm">
+              Drink tags by style — a recipe can appear in more than one.
+            </p>
+            <p id="library-snapshot-summary" className="sr-only">
+              Category tag counts:{" "}
+              {categoryCounts.map((r) => `${r.label}, ${r.count} drinks`).join(". ")}.
+            </p>
+            <div aria-hidden="true" className="w-full min-w-0">
+              <LibraryCategoryChart data={categoryCounts} variant="compact" />
+            </div>
           </div>
         </CardContent>
       </Card>

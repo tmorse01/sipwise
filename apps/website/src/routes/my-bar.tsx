@@ -1,6 +1,15 @@
+import { useMemo } from "react";
 import { Link } from "@tanstack/react-router";
-import type { BarIngredientIcon } from "@sipwise/recipes";
-import { BAR_INGREDIENTS, RECIPES } from "@sipwise/recipes";
+import type { BarIngredient, BarIngredientIcon } from "@sipwise/recipes";
+import {
+  BAR_INGREDIENTS,
+  BAR_INGREDIENT_SECTION_LABELS,
+  BAR_INGREDIENT_SECTION_ORDER,
+  CORE_BAR_INGREDIENT_TOP_N,
+  getBarIngredientRecipeCounts,
+  getCoreBarIngredientIds,
+  RECIPES,
+} from "@sipwise/recipes";
 import {
   Apple,
   Beer,
@@ -47,10 +56,74 @@ const BAR_INGREDIENT_ICONS: Record<BarIngredientIcon, LucideIcon> = {
   wine: Wine,
 };
 
+function BarIngredientRow(props: {
+  ing: BarIngredient;
+  stocked: boolean;
+  onToggle: () => void;
+  recipeCount?: number;
+}) {
+  const { ing, stocked, onToggle, recipeCount } = props;
+  const Icon = BAR_INGREDIENT_ICONS[ing.icon];
+  return (
+    <li className="bg-background text-card-foreground flex items-center justify-between gap-2 rounded-lg border border-border/80 px-2 py-2 text-xs">
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex min-w-0 items-center gap-1.5">
+          <Icon className="text-muted-foreground size-3.5 shrink-0" aria-hidden />
+          <span className="truncate">{ing.name}</span>
+        </span>
+        {recipeCount != null ? (
+          <span className="text-muted-foreground ml-5 text-[0.65rem] leading-tight">
+            In {recipeCount} {recipeCount === 1 ? "drink" : "drinks"}
+          </span>
+        ) : null}
+      </span>
+      <div className="flex shrink-0 items-center gap-1 self-center">
+        <Label htmlFor={`bar-${ing.id}`} className="sr-only">
+          {ing.name} in bar
+        </Label>
+        <Switch id={`bar-${ing.id}`} checked={stocked} onCheckedChange={onToggle} />
+      </div>
+    </li>
+  );
+}
+
 export function MyBarRoute() {
   const { state, toggleMyBar } = useSipwiseStorage();
   const set = new Set(state.myBarIngredientIds);
   const makeable = filterMakeable(RECIPES, set);
+
+  const recipeCountsByIngredient = useMemo(() => getBarIngredientRecipeCounts(RECIPES), []);
+
+  const coreIngredientIds = useMemo(
+    () => getCoreBarIngredientIds(RECIPES, BAR_INGREDIENTS, CORE_BAR_INGREDIENT_TOP_N),
+    [],
+  );
+  const coreIdSet = useMemo(() => new Set(coreIngredientIds), [coreIngredientIds]);
+
+  const ingredientById = useMemo(() => {
+    const m = new Map<string, BarIngredient>();
+    for (const ing of BAR_INGREDIENTS) m.set(ing.id, ing);
+    return m;
+  }, []);
+
+  const coreItems = useMemo(
+    () =>
+      coreIngredientIds
+        .map((id) => ingredientById.get(id))
+        .filter((ing): ing is BarIngredient => ing != null),
+    [coreIngredientIds, ingredientById],
+  );
+
+  const ingredientsBySection = useMemo(() => {
+    const map = new Map<BarIngredient["section"], BarIngredient[]>();
+    for (const ing of BAR_INGREDIENTS) {
+      if (coreIdSet.has(ing.id)) continue;
+      const list = map.get(ing.section);
+      if (list) list.push(ing);
+      else map.set(ing.section, [ing]);
+    }
+    return map;
+  }, [coreIdSet]);
 
   return (
     <div className="space-y-6 pb-6">
@@ -63,34 +136,69 @@ export function MyBarRoute() {
 
       <section className="space-y-3">
         <h2 className="text-sm font-semibold">Stocked ingredients</h2>
-        <ScrollArea className="h-[320px] rounded-xl border border-border pr-3 lg:h-[min(28rem,55vh)]">
-          <ul className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 lg:grid-cols-4">
-            {BAR_INGREDIENTS.map((ing) => {
-              const on = set.has(ing.id);
-              const Icon = BAR_INGREDIENT_ICONS[ing.icon];
-              return (
-                <li
-                  key={ing.id}
-                  className="bg-card text-card-foreground flex items-center justify-between gap-2 rounded-lg border border-border px-2 py-2 text-xs"
-                >
-                  <span className="flex min-w-0 items-center gap-1.5">
-                    <Icon className="text-muted-foreground size-3.5 shrink-0" aria-hidden />
-                    <span className="truncate">{ing.name}</span>
-                  </span>
-                  <div className="flex items-center gap-1">
-                    <Label htmlFor={`bar-${ing.id}`} className="sr-only">
-                      {ing.name} in bar
-                    </Label>
-                    <Switch
-                      id={`bar-${ing.id}`}
-                      checked={on}
-                      onCheckedChange={() => toggleMyBar(ing.id)}
+        <ScrollArea className="h-[320px] pr-3 lg:h-[min(28rem,55vh)]">
+          <div className="space-y-3 pb-2">
+            {coreItems.length > 0 ? (
+              <section
+                className="bg-card overflow-hidden rounded-xl border border-primary/25 shadow-sm ring-1 ring-primary/10"
+                aria-labelledby="bar-section-core"
+              >
+                <div className="border-primary/15 bg-primary/5 border-b px-3 py-2.5">
+                  <h3
+                    id="bar-section-core"
+                    className="text-foreground text-xs font-semibold tracking-wide uppercase"
+                  >
+                    Core staples
+                  </h3>
+                  <p className="text-muted-foreground mt-1 text-[0.65rem] leading-snug">
+                    Most common across this collection — stock these first for the biggest jump in
+                    what you can make.
+                  </p>
+                </div>
+                <ul className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 lg:grid-cols-4">
+                  {coreItems.map((ing) => (
+                    <BarIngredientRow
+                      key={ing.id}
+                      ing={ing}
+                      stocked={set.has(ing.id)}
+                      onToggle={() => toggleMyBar(ing.id)}
+                      recipeCount={recipeCountsByIngredient.get(ing.id)}
                     />
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+            {BAR_INGREDIENT_SECTION_ORDER.map((sectionKey) => {
+              const items = ingredientsBySection.get(sectionKey);
+              if (!items?.length) return null;
+              return (
+                <section
+                  key={sectionKey}
+                  className="bg-card overflow-hidden rounded-xl border border-border shadow-sm"
+                  aria-labelledby={`bar-section-${sectionKey}`}
+                >
+                  <div className="border-border bg-muted/50 border-b px-3 py-2.5">
+                    <h3
+                      id={`bar-section-${sectionKey}`}
+                      className="text-foreground text-xs font-semibold tracking-wide uppercase"
+                    >
+                      {BAR_INGREDIENT_SECTION_LABELS[sectionKey]}
+                    </h3>
                   </div>
-                </li>
+                  <ul className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 lg:grid-cols-4">
+                    {items.map((ing) => (
+                      <BarIngredientRow
+                        key={ing.id}
+                        ing={ing}
+                        stocked={set.has(ing.id)}
+                        onToggle={() => toggleMyBar(ing.id)}
+                      />
+                    ))}
+                  </ul>
+                </section>
               );
             })}
-          </ul>
+          </div>
         </ScrollArea>
       </section>
 

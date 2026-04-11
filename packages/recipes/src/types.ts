@@ -72,10 +72,20 @@ export type BarIngredientIcon =
   | "sprout"
   | "wine";
 
+/** My Bar subsection for inventory UI (ordering in `bar-ingredient-sections.ts`) */
+export type BarIngredientSection =
+  | "spirits"
+  | "liqueurs_and_fortified"
+  | "bitters_and_syrups"
+  | "citrus_herbs_produce"
+  | "mixers_and_juices"
+  | "dairy_eggs_pantry";
+
 export interface BarIngredient {
   id: string;
   name: string;
   icon: BarIngredientIcon;
+  section: BarIngredientSection;
 }
 
 export type SortMode = "popular" | "easiest" | "new" | "zero_proof" | "seasonal";
