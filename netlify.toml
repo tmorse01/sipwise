@@ -1,14 +1,17 @@
 # Sipwise: static site + Netlify Functions (see apps/website/netlify/functions).
 # Local: from repo root, run `pnpm exec netlify dev` (links Blobs + runs Vite).
 # Env (Netlify UI): ADMIN_PASSWORD, ADMIN_JWT_SECRET
+#
+# `base` is the app package. `publish` and `functions.directory` are relative to
+# `base`. Using publish = "apps/website/dist" while base is apps/website doubles the path.
 
 [build]
+base = "apps/website"
 command = "pnpm exec vp install && pnpm exec vp run website#build"
-publish = "apps/website/dist"
+publish = "dist"
 
-# Paths are relative to the repo root (where this file lives).
 [functions]
-directory = "apps/website/netlify/functions"
+directory = "netlify/functions"
 node_bundler = "esbuild"
 
 # With both `command` and `targetPort`, Netlify requires `framework = "#custom"`

@@ -15,20 +15,23 @@ export async function allowRateLimit(
   const now = Date.now();
   const raw = await store.get(key, { type: "json" as const });
   const state = raw as WindowState | null;
+  const reset: WindowState = { count: 1, windowStart: now };
+
   if (!state) {
-    await store.setJSON(key, { count: 1, windowStart: now } satisfies WindowState);
+    await store.setJSON(key, reset);
     return true;
   }
   if (now - state.windowStart > windowMs) {
-    await store.setJSON(key, { count: 1, windowStart: now } satisfies WindowState);
+    await store.setJSON(key, reset);
     return true;
   }
   if (state.count >= max) {
     return false;
   }
-  await store.setJSON(key, {
+  const next: WindowState = {
     count: state.count + 1,
     windowStart: state.windowStart,
-  } satisfies WindowState);
+  };
+  await store.setJSON(key, next);
   return true;
 }

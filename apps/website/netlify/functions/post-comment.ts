@@ -28,7 +28,8 @@ async function appendComment(
   for (let attempt = 0; attempt < 3; attempt++) {
     const entry = await store.getWithMetadata(key, { type: "json" as const });
     if (entry === null) {
-      const { modified } = await store.setJSON(key, { comments: [item] } satisfies CommentsFile, {
+      const initial: CommentsFile = { comments: [item] };
+      const { modified } = await store.setJSON(key, initial, {
         onlyIfNew: true,
       });
       if (modified) return;
