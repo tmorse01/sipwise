@@ -5,6 +5,7 @@ import type { Recipe, SortMode } from "./types.ts";
 export type {
   Amount,
   BarIngredient,
+  BarIngredientIcon,
   DrinkCategory,
   FlavorProfile,
   IngredientLine,

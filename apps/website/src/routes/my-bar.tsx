@@ -1,5 +1,25 @@
 import { Link } from "@tanstack/react-router";
+import type { BarIngredientIcon } from "@sipwise/recipes";
 import { BAR_INGREDIENTS, RECIPES } from "@sipwise/recipes";
+import {
+  Apple,
+  Beer,
+  Candy,
+  Cherry,
+  Citrus,
+  Coffee,
+  Droplets,
+  Egg,
+  Flame,
+  FlaskConical,
+  GlassWater,
+  Leaf,
+  Martini,
+  Milk,
+  Sprout,
+  Wine,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import { DrinkCard } from "@/components/drink-card";
 import { Label } from "@/components/ui/label";
@@ -7,6 +27,25 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Switch } from "@/components/ui/switch";
 import { filterMakeable } from "@/lib/recipe-domain";
 import { useSipwiseStorage } from "@/lib/sipwise-storage";
+
+const BAR_INGREDIENT_ICONS: Record<BarIngredientIcon, LucideIcon> = {
+  apple: Apple,
+  beer: Beer,
+  candy: Candy,
+  cherry: Cherry,
+  citrus: Citrus,
+  coffee: Coffee,
+  droplets: Droplets,
+  egg: Egg,
+  flame: Flame,
+  flask: FlaskConical,
+  glassWater: GlassWater,
+  leaf: Leaf,
+  martini: Martini,
+  milk: Milk,
+  sprout: Sprout,
+  wine: Wine,
+};
 
 export function MyBarRoute() {
   const { state, toggleMyBar } = useSipwiseStorage();
@@ -28,13 +67,14 @@ export function MyBarRoute() {
           <ul className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-3 lg:grid-cols-4">
             {BAR_INGREDIENTS.map((ing) => {
               const on = set.has(ing.id);
+              const Icon = BAR_INGREDIENT_ICONS[ing.icon];
               return (
                 <li
                   key={ing.id}
                   className="bg-card text-card-foreground flex items-center justify-between gap-2 rounded-lg border border-border px-2 py-2 text-xs"
                 >
                   <span className="flex min-w-0 items-center gap-1.5">
-                    <span aria-hidden>{ing.icon}</span>
+                    <Icon className="text-muted-foreground size-3.5 shrink-0" aria-hidden />
                     <span className="truncate">{ing.name}</span>
                   </span>
                   <div className="flex items-center gap-1">

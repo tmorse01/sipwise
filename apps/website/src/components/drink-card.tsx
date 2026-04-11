@@ -17,6 +17,7 @@ export function DrinkCard({ recipe, className }: DrinkCardProps) {
 
   return (
     <motion.div
+      className="h-full"
       whileHover={reduceMotion ? undefined : { y: -2 }}
       whileTap={reduceMotion ? undefined : { scale: 0.98 }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
@@ -24,23 +25,23 @@ export function DrinkCard({ recipe, className }: DrinkCardProps) {
       <Link
         to="/drinks/$drinkId"
         params={{ drinkId: recipe.id }}
-        className={cn("block", className)}
+        className={cn("block h-full", className)}
       >
-        <Card className="border-border bg-card text-card-foreground hover:border-primary/40 overflow-hidden transition-colors">
-          <div className="bg-muted relative aspect-[4/3] w-full overflow-hidden">
+        <Card className="border-border bg-card text-card-foreground flex h-full flex-col hover:border-primary/40 overflow-hidden transition-colors">
+          <div className="bg-muted relative aspect-[4/3] w-full shrink-0 overflow-hidden">
             <img src={recipe.imageUrl} alt="" className="size-full object-cover" loading="lazy" />
           </div>
-          <CardContent className="space-y-2 p-3">
-            <div className="flex items-start justify-between gap-2">
+          <CardContent className="flex min-h-0 flex-1 flex-col gap-2 p-3">
+            <div className="flex shrink-0 items-start justify-between gap-2">
               <h3 className="line-clamp-2 text-left text-sm leading-tight font-semibold">
                 {recipe.name}
               </h3>
-              <span className="text-muted-foreground flex shrink-0 items-center gap-0.5 text-xs">
+              <span className="text-card-foreground/65 flex shrink-0 items-center gap-0.5 text-xs">
                 <Star className="size-3.5 fill-current" aria-hidden />
                 {recipe.rating.toFixed(1)}
               </span>
             </div>
-            <div className="flex flex-wrap gap-1">
+            <div className="mt-auto flex shrink-0 flex-wrap gap-1">
               <Badge variant="secondary" className="text-[0.65rem]">
                 {recipe.ingredientCount} ingredients
               </Badge>

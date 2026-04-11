@@ -1,19 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { RECIPES } from "@sipwise/recipes";
 import type { DrinkCategory } from "@sipwise/recipes";
+import { Cherry, Flame, Leaf, Martini, Snowflake, Sparkles } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import { DrinkCard } from "@/components/drink-card";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
-const PILL_FILTERS: { label: string; category: DrinkCategory; emoji: string }[] = [
-  { label: "Classic", category: "classic", emoji: "\u{1F378}" },
-  { label: "Fruity", category: "fruity", emoji: "\u{1F379}" },
-  { label: "On the Rocks", category: "on_the_rocks", emoji: "\u{1F9CA}" },
-  { label: "Herbal", category: "herbal", emoji: "\u{1F33F}" },
-  { label: "Strong", category: "strong", emoji: "\u{1F525}" },
-  { label: "Zero-Proof", category: "zero_proof", emoji: "\u{2728}" },
+const PILL_FILTERS: { label: string; category: DrinkCategory; icon: LucideIcon }[] = [
+  { label: "Classic", category: "classic", icon: Martini },
+  { label: "Fruity", category: "fruity", icon: Cherry },
+  { label: "On the Rocks", category: "on_the_rocks", icon: Snowflake },
+  { label: "Herbal", category: "herbal", icon: Leaf },
+  { label: "Strong", category: "strong", icon: Flame },
+  { label: "Zero-Proof", category: "zero_proof", icon: Sparkles },
 ];
 
 function Carousel({ title, recipes }: { title: string; recipes: typeof RECIPES }) {
@@ -60,14 +62,17 @@ export function HomeRoute() {
       </header>
 
       <div className="flex flex-wrap gap-2">
-        {PILL_FILTERS.map((p) => (
-          <Link key={p.category} to="/drinks" search={{ cat: p.category }}>
-            <Badge variant="secondary" className="cursor-pointer px-3 py-1.5 text-xs">
-              <span className="mr-1">{p.emoji}</span>
-              {p.label}
-            </Badge>
-          </Link>
-        ))}
+        {PILL_FILTERS.map((p) => {
+          const Icon = p.icon;
+          return (
+            <Link key={p.category} to="/drinks" search={{ cat: p.category }}>
+              <Badge variant="secondary" className="cursor-pointer px-3 py-1.5 text-xs">
+                <Icon className="size-3 shrink-0" aria-hidden />
+                {p.label}
+              </Badge>
+            </Link>
+          );
+        })}
       </div>
 
       <Card className="border-border bg-card/80 overflow-hidden">

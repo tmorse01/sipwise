@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* SIPWISE brand: plum bar, sunset accent, sand cards (see docs/project.md) */
+/* SIPWISE — Neon night market: near-black base, hot-pink CTAs, cyan accents */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -45,81 +45,80 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Syne", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 0.625rem;
-  /* Deep Plum #3A1F47, Soft Sand #F4E9D8, Sunset Orange #FF7A48, Mint Ice #CFF7E3 */
-  --background: #3a1f47;
-  --foreground: #ffffff;
-  --card: #f4e9d8;
-  --card-foreground: #2a1533;
-  --popover: #f4e9d8;
-  --popover-foreground: #2a1533;
-  --primary: #ff7a48;
-  --primary-foreground: #1a0d22;
-  --secondary: #4a2d58;
-  --secondary-foreground: #f4e9d8;
-  --muted: #4a2d58;
-  --muted-foreground: #e8dcc8;
-  --accent: #cff7e3;
-  --accent-foreground: #1a0d22;
-  --destructive: oklch(0.577 0.245 27.325);
+  --radius: 1rem;
+  --background: #07070c;
+  --foreground: #f4f4f8;
+  --card: #12121c;
+  --card-foreground: #e8e8f0;
+  --popover: #16161f;
+  --popover-foreground: #e8e8f0;
+  --primary: #ff2d8c;
+  --primary-foreground: #050508;
+  --secondary: #1e1e2e;
+  --secondary-foreground: #c8c8dc;
+  --muted: #252538;
+  --muted-foreground: #9494b4;
+  --accent: #00e8ff;
+  --accent-foreground: #050508;
+  --destructive: oklch(0.62 0.24 25);
   --destructive-foreground: #ffffff;
-  --border: rgb(255 255 255 / 12%);
-  --input: rgb(255 255 255 / 14%);
-  --ring: #cff7e3;
-  --chart-1: #ff7a48;
-  --chart-2: #cff7e3;
-  --chart-3: #f4e9d8;
-  --chart-4: #8b5cf6;
-  --chart-5: #f97316;
-  --sidebar: #321a3d;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #ff7a48;
-  --sidebar-primary-foreground: #1a0d22;
-  --sidebar-accent: #4a2d58;
-  --sidebar-accent-foreground: #f4e9d8;
-  --sidebar-border: rgb(255 255 255 / 10%);
-  --sidebar-ring: #cff7e3;
+  --border: rgb(0 232 255 / 14%);
+  --input: rgb(255 255 255 / 10%);
+  --ring: #00e8ff;
+  --chart-1: #ff2d8c;
+  --chart-2: #00e8ff;
+  --chart-3: #c8ff00;
+  --chart-4: #bf5fff;
+  --chart-5: #ffb020;
+  --sidebar: #0c0c12;
+  --sidebar-foreground: #f4f4f8;
+  --sidebar-primary: #ff2d8c;
+  --sidebar-primary-foreground: #050508;
+  --sidebar-accent: #1e1e2e;
+  --sidebar-accent-foreground: #c8c8dc;
+  --sidebar-border: rgb(0 232 255 / 12%);
+  --sidebar-ring: #00e8ff;
 }
 
 .dark {
-  --background: #2a1533;
-  --foreground: #ffffff;
-  --card: #3a1f47;
-  --card-foreground: #f4e9d8;
-  --popover: #3a1f47;
-  --popover-foreground: #f4e9d8;
-  --primary: #ff7a48;
-  --primary-foreground: #1a0d22;
-  --secondary: #4a2d58;
-  --secondary-foreground: #f4e9d8;
-  --muted: #4a2d58;
-  --muted-foreground: #cbb8c8;
-  --accent: #cff7e3;
-  --accent-foreground: #1a0d22;
-  --destructive: oklch(0.704 0.191 22.216);
+  --background: #030308;
+  --foreground: #f4f4f8;
+  --card: #0e0e16;
+  --card-foreground: #e0e0ec;
+  --popover: #12121a;
+  --popover-foreground: #e0e0ec;
+  --primary: #ff3d96;
+  --primary-foreground: #050508;
+  --secondary: #181824;
+  --secondary-foreground: #b8b8d0;
+  --muted: #222230;
+  --muted-foreground: #8888a8;
+  --accent: #33ecff;
+  --accent-foreground: #050508;
+  --destructive: oklch(0.65 0.22 22);
   --destructive-foreground: #ffffff;
-  --border: rgb(255 255 255 / 10%);
-  --input: rgb(255 255 255 / 15%);
-  --ring: #cff7e3;
-  --chart-1: #ff7a48;
-  --chart-2: #cff7e3;
-  --chart-3: #f4e9d8;
-  --chart-4: #a78bfa;
-  --chart-5: #fb923c;
-  --sidebar: #26122f;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #ff7a48;
-  --sidebar-primary-foreground: #1a0d22;
-  --sidebar-accent: #4a2d58;
-  --sidebar-accent-foreground: #f4e9d8;
-  --sidebar-border: rgb(255 255 255 / 10%);
-  --sidebar-ring: #cff7e3;
+  --border: rgb(0 232 255 / 12%);
+  --input: rgb(255 255 255 / 8%);
+  --ring: #33ecff;
+  --chart-1: #ff3d96;
+  --chart-2: #33ecff;
+  --chart-3: #d4ff33;
+  --chart-4: #c780ff;
+  --chart-5: #ffc040;
+  --sidebar: #050508;
+  --sidebar-foreground: #f4f4f8;
+  --sidebar-primary: #ff3d96;
+  --sidebar-primary-foreground: #050508;
+  --sidebar-accent: #181824;
+  --sidebar-accent-foreground: #b8b8d0;
+  --sidebar-border: rgb(0 232 255 / 10%);
+  --sidebar-ring: #33ecff;
 }
 
 @layer base {

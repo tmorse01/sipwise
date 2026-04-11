@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { getRecipeById, RECIPES } from "@sipwise/recipes";
+import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { DrinkCard } from "@/components/drink-card";
@@ -127,7 +128,7 @@ export function FavoritesRoute() {
                 </CardHeader>
                 <CardContent className="space-y-2">
                   {c.recipeIds.length === 0 ? (
-                    <p className="text-muted-foreground text-xs">
+                    <p className="text-card-foreground/70 text-xs">
                       Empty — favorite drinks to build this list.
                     </p>
                   ) : (
@@ -164,7 +165,7 @@ function CollectionQuickAdd({ collectionId }: { collectionId: string }) {
   const { toggleRecipeInCollection } = useSipwiseStorage();
   return (
     <div className="space-y-2 pt-2">
-      <p className="text-muted-foreground text-xs">Quick add from catalog</p>
+      <p className="text-card-foreground/70 text-xs">Quick add from catalog</p>
       <div className="flex flex-wrap gap-2">
         {RECIPES.slice(0, 6).map((r) => (
           <Button
@@ -174,7 +175,8 @@ function CollectionQuickAdd({ collectionId }: { collectionId: string }) {
             className="text-xs"
             onClick={() => toggleRecipeInCollection(collectionId, r.id)}
           >
-            + {r.name}
+            <Plus className="size-3 shrink-0" aria-hidden />
+            {r.name}
           </Button>
         ))}
       </div>

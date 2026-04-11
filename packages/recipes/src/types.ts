@@ -53,10 +53,29 @@ export interface Recipe {
   newness: number;
 }
 
+/** Visual hint for My Bar rows; mapped to Lucide icons in the app */
+export type BarIngredientIcon =
+  | "apple"
+  | "beer"
+  | "candy"
+  | "cherry"
+  | "citrus"
+  | "coffee"
+  | "droplets"
+  | "egg"
+  | "flame"
+  | "flask"
+  | "glassWater"
+  | "leaf"
+  | "martini"
+  | "milk"
+  | "sprout"
+  | "wine";
+
 export interface BarIngredient {
   id: string;
   name: string;
-  icon: string;
+  icon: BarIngredientIcon;
 }
 
 export type SortMode = "popular" | "easiest" | "new" | "zero_proof" | "seasonal";
